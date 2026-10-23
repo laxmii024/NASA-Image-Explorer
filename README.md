@@ -1,5 +1,5 @@
 # NASA-Image-Explorer
-# NASA Image Explorer
+
 
 Search NASA's image library and view Earth satellite imagery by date.
 
