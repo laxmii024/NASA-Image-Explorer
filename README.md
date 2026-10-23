@@ -36,18 +36,18 @@ No API key is needed for the NASA Image and Video Library API.
 
 ## Roadmap
 
-- [ ] Search page
-- [ ] Results grid
-- [ ] Filters (year range, NASA center)
-- [ ] Detail view with keyword tags
-- [ ] Earth tab with GIBS map and date picker
-- [ ] Responsive layout
-- [ ] Deploy (GitHub Pages or Vercel)
+Search page
+Results grid
+Filters (year range, NASA center)
+Detail view with keyword tags
+Earth tab with GIBS map and date picker
+Responsive layout
+Deploy (GitHub Pages or Vercel)
 
 Stretch goals:
 
-- [ ] Debounced search box
-- [ ] Save favorites in localStorage
+Debounced search box
+Save favorites in localStorage
 
 ## Live Demo
 
