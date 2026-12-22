@@ -1,0 +1,40 @@
+const form = document.getElementById("search-form");
+const input = document.getElementById("search-input");
+const results = document.getElementById("results");
+
+form.addEventListener("submit", async (Event) => {
+   Event.preventDefault();
+    const query = input.value.trim();
+
+    const url = `https://images-api.nasa.gov/search?q=${encodeURIComponent(query)}&media_type=image`;
+    const response = await fetch(url);
+    const data = await response.json();
+
+    const items = data.collection.items;
+    results.innerHTML = "";
+
+    if(items.length === 0){
+    const message = document.createElement("p");
+    message.textContent = `No images found for "${query}".`;
+    results.append(message);
+    return;
+  }
+items.forEach((item) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const img = document.createElement("img");
+    img.src = item.links[0].href;
+    img.alt = item.data[0].title;
+
+    const title = document.createElement("h3");
+    title.textContent = item.data[0].title;
+
+    card.append(img, title);
+    results.append(card);
+  });
+});
+
+
+
+
