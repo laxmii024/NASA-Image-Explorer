@@ -9,6 +9,21 @@
 <body>
     <form id="search-form">
   <input type="text" id="search-input" placeholder="Search NASA images..." required>
+
+  <select id="year-select">
+    <option value="">Any year</option>
+  </select>
+
+  <select id="center-select">
+    <option value="">Any centre</option>
+    <option value="JPL">JPL</option>
+    <option value="GSFC">GSFC</option>
+    <option value="JSC">JSC</option>
+    <option value="KSC">KSC</option>
+    <option value="ARC">ARC</option>
+    <option value="MSFC">MSFC</option>
+  </select>
+
   <button type="submit">Search</button>
 </form>
 <div id="results"></div>
