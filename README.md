@@ -2,7 +2,7 @@
 
 A single-page web app for searching NASA's image archive and exploring satellite imagery of Earth for any date. It is built with vanilla JavaScript and has no backend and no API keys.
 
-**Live demo:** https://YOUR-USERNAME.github.io/NASA-Image-Explorer/
+**Live demo:** https://laxmii024.github.io/NASA-Image-Explorer/
 
 ![Screenshot of the image search](screenshots/search.png)
 ![Screenshot of the Earth map](screenshots/map.png)
