@@ -1,33 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NASA Image Explorer</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
-    <form id="search-form">
-  <input type="text" id="search-input" placeholder="Search NASA images..." required>
+  <header class="topbar">
+    <h1>NASA Image Explorer</h1>
+    <nav class="tabs" role="tablist">
+      <button id="tab-images" role="tab" aria-selected="true">Image search</button>
+      <button id="tab-map" role="tab" aria-selected="false">Earth map</button>
+    </nav>
+  </header>
 
-  <select id="year-select">
-    <option value="">Any year</option>
-  </select>
+  <main>
+    <!-- Mode 1: image search -->
+    <section id="images-view">
+      <form id="search-form">
+        <input type="text" id="search-input" placeholder="Search NASA images..." required>
 
-  <select id="center-select">
-    <option value="">Any centre</option>
-    <option value="JPL">JPL</option>
-    <option value="GSFC">GSFC</option>
-    <option value="JSC">JSC</option>
-    <option value="KSC">KSC</option>
-    <option value="ARC">ARC</option>
-    <option value="MSFC">MSFC</option>
-  </select>
+        <select id="year-select" aria-label="Year">
+          <option value="">Any year</option>
+        </select>
 
-  <button type="submit">Search</button>
-</form>
-<div id="results"></div>
-<button id="load-more" hidden>Load more</button>
-<script src="js/main.js"></script>
+        <select id="center-select" aria-label="NASA centre">
+          <option value="">Any centre</option>
+          <option value="JPL">JPL – Jet Propulsion Laboratory</option>
+          <option value="GSFC">GSFC – Goddard</option>
+          <option value="JSC">JSC – Johnson</option>
+          <option value="KSC">KSC – Kennedy</option>
+          <option value="ARC">ARC – Ames</option>
+          <option value="MSFC">MSFC – Marshall</option>
+          <option value="LaRC">LaRC – Langley</option>
+          <option value="GRC">GRC – Glenn</option>
+          <option value="AFRC">AFRC – Armstrong</option>
+          <option value="DFRC">DFRC – Dryden</option>
+          <option value="SSC">SSC – Stennis</option>
+          <option value="HQ">HQ – Headquarters</option>
+        </select>
+
+        <button type="submit">Search</button>
+      </form>
+
+      <p id="status" class="status" aria-live="polite"></p>
+      <div id="results"></div>
+      <button id="load-more" hidden>Load more</button>
+    </section>
+
+    <!-- Mode 2: satellite map -->
+    <section id="map-view" hidden>
+      <div class="map-controls">
+        <label>Layer
+          <select id="layer-select"></select>
+        </label>
+        <button id="prev-day" aria-label="Previous day">‹</button>
+        <label>Date
+          <input type="date" id="date-input">
+        </label>
+        <button id="next-day" aria-label="Next day">›</button>
+        <span class="presets">
+          Try:
+          <button data-date="2022-09-28" data-lat="26.5" data-lng="-82" data-zoom="6">Hurricane Ian</button>
+          <button data-date="2023-08-08" data-lat="20.8" data-lng="-156.4" data-zoom="8">Maui fires</button>
+          <button data-date="2019-09-05" data-lat="-3" data-lng="-58" data-zoom="5">Amazon fires</button>
+        </span>
+      </div>
+      <div id="map" aria-label="Satellite map of Earth"></div>
+      <p class="hint">Some dates and areas have gaps (blank tiles). The latest day may not be processed yet.</p>
+    </section>
+  </main>
+
+  <!-- Detail modal -->
+  <div id="modal" hidden>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modal-close" aria-label="Close">×</button>
+      <img id="modal-img" alt="">
+      <p id="modal-loading" class="status"></p>
+      <h2 id="modal-title"></h2>
+      <p id="modal-meta" class="meta"></p>
+      <p id="modal-desc"></p>
+      <a id="modal-open" target="_blank" rel="noopener noreferrer">Open full image in new tab</a>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
